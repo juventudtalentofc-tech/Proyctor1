@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="tiempo-de-trabajo.png" type="image/png">
+    <title>Calculadora de Cotización CT CJ 2025 - Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <!-- BOTÓN DE RETROCEDER -->
+            <a href="index.html" id="back-btn" class="back-button" title="Volver atrás">
+                <i class="fas fa-arrow-left"></i>
+                <span>Volver</span>
+            </a>
+            
+            <h1><i class="fas fa-calculator"></i> Calculadora CT CJ 2019</h1>
+            <p>Sistema profesional de cálculo de precios con fórmulas exactas</p>
+            
+            <div class="info-buttons">
+                <div class="dropdown-container">
+                    <button class="btn btn-info" id="prices-btn">
+                        <i class="fas fa-cogs"></i> Configurar Precios Base
+                    </button>
+                    <div class="dropdown-content dropdown-content-large" id="prices-dropdown">
+                        <div class="dropdown-header">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <i class="fas fa-database"></i>
+                                <span>Base de Datos de Precios</span>
+                            </div>
+                            <div class="save-status-indicator" id="dropdown-save-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Sin cambios</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-body">
+                            <div class="edit-mode-controls" id="edit-controls" style="display: none;">
+                                <button class="edit-mode-btn edit-mode-btn-success" id="dropdown-save-btn">
+                                    <i class="fas fa-save"></i> Guardar Cambios
+                                </button>
+                                <button class="edit-mode-btn edit-mode-btn-danger" id="dropdown-cancel-btn">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+                                <div class="status-card">
+                                    <div class="status-card-label">Estado</div>
+                                    <div class="status-card-value" id="dropdown-prices-status">Conectado</div>
+                                </div>
+                                <div class="status-card">
+                                    <div class="status-card-label">Última Actualización</div>
+                                    <div class="status-card-value" id="dropdown-last-update">-</div>
+                                </div>
+                                <div class="status-card">
+                                    <div class="status-card-label">Modo</div>
+                                    <div class="status-card-value" id="dropdown-edit-mode">Solo Lectura</div>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <button class="edit-mode-btn edit-mode-btn-primary" id="dropdown-enable-edit-btn">
+                                    <i class="fas fa-edit"></i> Habilitar Edición
+                                </button>
+                            </div>
+                            
+                            <div id="prices-dropdown-container"></div>
+                            
+                            <div class="server-info">
+                                <h4><i class="fas fa-info-circle"></i> Información del Servidor</h4>
+                                <div class="server-info-grid">
+                                    <div>
+                                        <div class="server-info-label">URL</div>
+                                        <div class="server-info-value">localhost:3008</div>
+                                    </div>
+                                    <div>
+                                        <div class="server-info-label">Método</div>
+                                        <div class="server-info-value">REST API</div>
+                                    </div>
+                                    <div>
+                                        <div class="server-info-label">Modelos</div>
+                                        <div class="server-info-value" id="dropdown-total-models">9</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <button class="btn btn-primary" id="dropdown-refresh-btn">
+                                <i class="fas fa-sync-alt"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dropdown-container">
+                    <button class="btn btn-info" id="server-status-btn">
+                        <i class="fas fa-server"></i> Estado del Servidor
+                    </button>
+                    <div class="dropdown-content" id="server-status-dropdown">
+                        <div class="dropdown-header">
+                            <i class="fas fa-server"></i> Estado del Servidor
+                        </div>
+                        <div class="dropdown-body">
+                            <div class="status-item">
+                                <span class="status-label">
+                                    <span class="status-indicator-small" id="dropdown-indicator"></span>
+                                    Estado
+                                </span>
+                                <span class="status-value" id="dropdown-status">Desconectado</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label"><i class="fas fa-link"></i> URL</span>
+                                <span class="status-value">localhost:3008</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label"><i class="fas fa-clock"></i> Última verificación</span>
+                                <span class="status-value" id="dropdown-last-check">-</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label"><i class="fas fa-bolt"></i> Tiempo de respuesta</span>
+                                <span class="status-value" id="dropdown-response-time">- ms</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label"><i class="fas fa-database"></i> Precios cargados</span>
+                                <span class="status-value" id="dropdown-prices-loaded">No</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <button class="btn btn-primary" id="refresh-status-btn">
+                                <i class="fas fa-sync-alt"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="calculator-grid">
+            <!-- SECCIÓN IZQUIERDA: ENTRADAS -->
+            <div class="input-section">
+                <h3 class="section-title"><i class="fas fa-cube"></i> Datos del Producto</h3>
+                
+                <div class="form-group">
+                    <label for="client"><i class="fas fa-user"></i> Cliente</label>
+                    <input type="text" id="client" placeholder="Nombre del cliente">
+                </div>
+                
+                <div class="form-group">
+                    <label for="iva"><i class="fas fa-percentage"></i> Multiplicador de IVA</label>
+                    <input type="number" id="iva" value="1.2" step="0.01" min="1" max="2">
+                    <div class="iva-info">
+                        <span>Valor actual: <span class="iva-value" id="iva-display">1.20</span></span>
+                        <small>(1.2 = 20% de IVA)</small>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-ruler-combined"></i> Dimensiones (cm)</label>
+                    <div class="dimensions-group">
+                        <div class="dimension-input">
+                            <label>Largo</label>
+                            <input type="number" id="largo" placeholder="60" min="1" step="0.1">
+                        </div>
+                        <div class="dimension-input">
+                            <label>Ancho</label>
+                            <input type="number" id="ancho" placeholder="40" min="1" step="0.1">
+                        </div>
+                        <div class="dimension-input">
+                            <label>Alto</label>
+                            <input type="number" id="alto" placeholder="40" min="1" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="model"><i class="fas fa-cogs"></i> Modelo de Máquina</label>
+                    <select id="model">
+                        <option value="C450K">C450K</option>
+                        <option value="C540K">C540K</option>
+                        <option value="C620K">C620K</option>
+                        <option value="C720K">C720K</option>
+                        <option value="C790K">C790K</option>
+                        <option value="C930K">C930K</option>
+                        <option value="D7K">D7K</option>
+                        <option value="D9K">D9K</option>
+                        <option value="D1200K">D1200K</option>
+                    </select>
+                </div>
+                
+                <div class="quantity-section">
+                    <h4><i class="fas fa-boxes"></i> Cantidad</h4>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" id="decrease-btn">-</button>
+                        <input type="number" id="quantity" value="1" min="1" max="9999">
+                        <button class="quantity-btn" id="increase-btn">+</button>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="calculate-btn">
+                        <i class="fas fa-calculator"></i> Calcular
+                    </button>
+                    <button class="btn btn-secondary" id="clear-btn">
+                        <i class="fas fa-broom"></i> Limpiar
+                    </button>
+                </div>
+                
+                <div class="warning-message" id="warning-message">
+                    <i class="fas fa-exclamation-triangle"></i> Servidor no disponible. Inicie en localhost:3008
+                </div>
+                
+                <div class="intermediate-results" id="intermediate-results">
+                    <div class="intermediate-title">
+                        <i class="fas fa-calculator"></i> Cálculos Intermedios
+                    </div>
+                    <div class="calculation-grid">
+                        <div class="calculation-item">
+                            <div class="calc-label">LM Largo Total</div>
+                            <div class="calc-value" id="lm-largo">0.00 cm</div>
+                        </div>
+                        <div class="calculation-item">
+                            <div class="calc-label">LM Ancho Total</div>
+                            <div class="calc-value" id="lm-ancho">0.00 cm</div>
+                        </div>
+                        <div class="calculation-item">
+                            <div class="calc-label">Área (m²)</div>
+                            <div class="calc-value highlight" id="area-result">0.000000 m²</div>
+                        </div>
+                        <div class="calculation-item">
+                            <div class="calc-label">IVA Aplicado</div>
+                            <div class="calc-value" id="iva-result">1.20</div>
+                        </div>
+                    </div>
+                    <div class="formula-note">
+                        <strong>Fórmula:</strong> Precio = (Precio Base + 1) × IVA × Área m² × Cantidad
+                    </div>
+                </div>
+                
+                <div class="success-message" id="success-message">
+                    <i class="fas fa-check-circle"></i> ¡Cotización calculada exitosamente!
+                </div>
+                
+                <div class="formula-info">
+                    <p><strong><i class="fas fa-info-circle"></i> Fórmulas del Sistema:</strong></p>
+                    <p><code>LM Largo Total = (Largo + Ancho) × 2 + 5.2</code></p>
+                    <p><code>LM Ancho Total = Ancho + Alto + 1.6</code></p>
+                    <p><code>Área = (LM Largo × LM Ancho) ÷ 10000</code></p>
+                    <p><code>Precio = (Precio Base + 1) × IVA × Área × Cantidad</code></p>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN DERECHA: RESULTADOS -->
+            <div class="results-section">
+                <h3 class="section-title"><i class="fas fa-chart-line"></i> Resultados</h3>
+                
+                <div class="results-container">
+                    <div class="range-selector">
+                        <label><i class="fas fa-layer-group"></i> Rango R9:</label>
+                        <div class="range-options">
+                            <div class="range-option active" data-range="R9_510_1000">
+                                510 - 1,000
+                                <span class="range-desc">Inicial</span>
+                            </div>
+                            <div class="range-option" data-range="R9_1010_2000">
+                                1,010 - 2,000
+                                <span class="range-desc">Medio</span>
+                            </div>
+                            <div class="range-option" data-range="R9_2000_PLUS">
+                                2,000+
+                                <span class="range-desc">Superior</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="price-results">
+                        <div class="price-row" data-model="C450K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> C450K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="C540K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> C540K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="C620K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> C620K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="C720K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> C720K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="C790K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> C790K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="C930K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> C930K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="D7K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> D7K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="D9K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> D9K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        <div class="price-row" data-model="D1200K">
+                            <span class="machine-name"><i class="fas fa-toolbox"></i> D1200K</span>
+                            <span class="price-value">$0.00</span>
+                        </div>
+                        
+                        <div class="total-price-container">
+                            <div class="total-row">
+                                <span>Modelo seleccionado:</span>
+                                <span class="model-badge" id="selected-model">C450K</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Precio unitario:</span>
+                                <span id="unit-price">$0.00</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Cantidad:</span>
+                                <span id="display-quantity">1 unidad</span>
+                            </div>
+                            <div class="total-row total-final">
+                                <span>TOTAL:</span>
+                                <span id="total-price">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="error-message">
+                    <i class="fas fa-exclamation-triangle"></i> Complete todos los campos correctamente
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-danger" id="clear-all-btn">
+                        <i class="fas fa-trash-alt"></i> Reiniciar Todo
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-lock"></i> Sistema Profesional CT CJ 2019 | Cálculos en tiempo real</p>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>
